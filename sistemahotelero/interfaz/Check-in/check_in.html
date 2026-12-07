@@ -1,0 +1,592 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Panel Hotel</title>
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffffff;
+}
+
+/* BARRA SUPERIOR (LOGO CENTRADO) */
+
+.topbar{
+
+width:100%;
+height:90px;
+
+background: #07061C;
+border: 3px solid #07061C;
+
+/* Ajuste de la ubicacion del logo */ 
+display:flex;
+right: 25px;
+align-items:center;
+
+box-shadow:0 2px 10px rgba(0, 0, 0, 0.2);
+
+}
+
+.logo{
+height:130px; /* Tamaño */
+ z-index: 1;  /* El comando Z-Index para cambiar el plano */
+} 
+
+
+/* SEGUNDA BARRA (MENÚ) */
+
+.navbar {
+    height:15px;
+    background: #07061C;       /* Color de fondo de la barra */
+    display: flex;            /* Activa Flexbox para organizar elementos */
+    align-items: center; 
+    justify-content: right;     /* Alinea los elementos al lado izquierdo */
+    border: 2px solid #E018C9;  /* borde  */ 
+    padding: 15px;
+    z-index: 2;
+    position: relative;   /* lo uso para que la funcion z-index funcione correctamete con las capas */ 
+    
+}
+
+/* CONTENEDOR DE LOS MENÚS */
+
+.menu {
+    display: flex;             /* Organiza los menús horizontalmente */
+    gap: 0px;                 /* Espacio entre cada elemento: 120 píxeles */
+}
+
+/* CONTENEDOR DESPLEGABLE */
+
+.dropdown {
+    position: relative;        /* Permite posicionar el menú desplegable respecto a este elemento */
+}
+
+/* BOTONES DEL MENÚ */
+
+.dropdown button {
+    background: #27c4df;       /* Color de fondo del botón */
+    color: white;              /* Color del texto */
+    border: 0.1px solid #07061C;   /* Grosor, estilo y color del borde */
+    padding: 8px 40px;        /* Espacio interno: 15 arriba/abajo y 20 izquierda/derecha */
+    font-size: 15px;         /* Tamaño del texto */
+}
+
+/* CONTENIDO DEL DESPLEGABLE */
+
+.dropdown-content {
+    display: none;             /* Oculta inicialmente las opciones */
+    position: absolute;        /* Permite colocar las opciones sobre otros elementos */
+    background: white;         /* Fondo blanco */
+    min-width: 150px;          /* Ancho mínimo de 150 píxeles */
+}
+
+/* ENLACES DEL DESPLEGABLE */
+
+.dropdown-content a {
+    display: block;            /* Cada enlace ocupa una línea completa */
+    padding: 10px;             /* Espacio interno de cada enlace */
+    text-decoration: none;     /* Elimina el subrayado */
+    color: black;              /* Texto negro */
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.dropdown:hover .dropdown-content {
+    display: block;            /* Muestra el menú al pasar el cursor*/
+}
+
+
+/* PANEL CENTRAL */
+
+.dashboard{
+padding:40px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+
+}
+
+
+/* BARRA INFERIOR */
+
+.footer{
+
+position:fixed;
+bottom:0;
+width:100%;
+height:10px;
+background:#07061C;
+display:flex;
+align-items:center;
+padding:10px 0px;
+border: 2px solid #E018C9;  /* borde  */ 
+    padding: 15px;
+
+}
+/* lado izquierdo*/
+.user{
+display:flex;
+align-items:center;
+}
+
+.logout{
+    margin-left: auto;
+}
+.logout a{
+color:rgb(227, 7, 7);
+text-decoration:none;
+font-weight:bold;
+font-size: 20px;
+}
+
+.contenedor {
+    position: relative; /* Permite ubicar elementos hijos con mayor control */
+    overflow: hidden;   /* Evita que el recuadro oculto cree scroll horizontal */
+}
+
+.panel-izquierdo {
+    position: fixed; /* o absolute, según dónde quieras que viva */
+    top: 0;
+    left: 0;
+    width: 450px; /* Ancho */ 
+    height: 100%; /* o el alto que necesites */
+    background-color: #07061C;
+    border: 3px solid #E018C9 ;
+    padding: 20px;
+    box-sizing: border-box;
+    transform: translateX(-100%); /* Lo saca hacia la izquierda su propio ancho */
+    transition: transform 0.3s ease; /* Suaviza el movimiento */
+    z-index: 10;
+}
+
+.abrir {
+    transform: translateX(0); /* Vuelve a su posición normal (visible) */
+}
+
+.fondo_opaco{
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 9;
+}
+
+.fondo_opaco.activo
+{
+    display: block;
+}
+
+/* CABECERA DEL PANEL (ZONA NARANJA CON LOGO) */
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(224, 24, 201, 0.45);
+}
+
+.logo-panel {
+    height: 58px;
+    width: auto;
+    object-fit: contain;
+}
+
+.panel-titulo h3 {
+    margin: 0;
+    font-size: 19px;
+    color: #27c4df;
+    letter-spacing: 0.3px;
+}
+
+/* Inicio del Formulario dentro del panel */
+
+#form-checkin {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+}
+
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-izquierdo label {
+    display: block;
+    color: #cfd3ec;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.panel-izquierdo input {
+    width: 100%;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    color: #ffffff;
+    background-color: #111033;
+    border: 1px solid #2e2c66;
+    border-radius: 6px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel-izquierdo input::placeholder {
+    color: #6f749e;
+}
+
+.panel-izquierdo input:focus {
+    border-color: #27c4df;
+    box-shadow: 0 0 0 2px rgba(39, 196, 223, 0.22);
+}
+
+/* Icono de calendario/reloj visible en inputs oscuros */
+.panel-izquierdo input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Fin del Formulario dentro del panel */
+
+
+/* Inicio boton Registro */ 
+                        
+.panel-botones {         /* configuracion de ubicacion de los botones*/
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.Registrar {
+    flex: 1;
+    padding: 11px 16px;
+    background: #27c4df;
+    color: #07061C;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.Registrar:hover {
+    background: #48d5ed;
+    transform: translateY(-1px);
+}
+/* Fin boton registro */ 
+
+
+
+
+
+/* Inicio Boton de salir  */ 
+.btn-salir {
+
+    padding: 11px 20px;
+    background: transparent;
+    color: #ff5c7c;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1.5px solid #ff5c7c;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-salir:hover {
+    background: #ff5c7c;
+    color: #ffffff;
+}
+
+
+/* Fin de boton de salir  */ 
+
+
+/* Inicio titulo y boton nuevo check in*/
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#Titulo {
+    margin: 0 0 12px 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #07061C;
+    letter-spacing: 0.5px;
+}
+
+#btn-registrar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: #07061C;
+    color: #27c4df;
+    border: 2px solid #E018C9;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(7, 6, 28, 0.18);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-registrar:hover {
+    background: #14123b;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(224, 24, 201, 0.28);
+}
+
+.icono-mas {
+    font-size: 20px;
+    line-height: 1;
+    color: #E018C9;
+    font-weight: 800;
+}
+/* fin titulo y boton nuevo check in*/ 
+</style>
+
+</head>
+
+
+<body>
+
+<!-- BARRA SUPERIOR -->
+
+<div class="topbar">
+
+
+<img src="{% static 'core/logo.png' %}?v=2" class="logo">   <!-- Mostar el logo  -->
+
+</div>
+
+
+<!-- BARRA DE MENÚ -->
+
+<div class="navbar">
+
+<div class="menu">
+
+{% for i in "1234" %} <!-- Cantidad de menus  -->
+
+<div class="dropdown">
+
+<button>Menu {{i}}</button>
+
+<!-- Opciones dentro de cada menu -->
+<div class="dropdown-content">
+<a href="#">Opción 1</a>
+<a href="#">Opción 2</a>
+<a href="#">Opción 3</a>
+
+</div>
+
+</div>
+
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+<!-- Inicio de la creacion del panel lateral-->
+ <div class="contenedor">
+
+        <div class="encabezado-seccion">
+           <h2 id="Titulo">Check-in &amp; Check-Out</h2> <!-- boton de agregar -->
+              <button id="btn-registrar" type="button">
+                 <span class="icono-mas">+</span>
+                 <span>Nuevo Check-in</span>
+              </button>
+        </div>
+
+
+     <div id="lista-huespedes" class="dashboard"></div> 
+
+<div id="fondo_opaco" class="fondo_opaco"></div>
+
+<div id="panel-izquierdo"  class="panel-izquierdo">
+
+<div class="panel-header">
+            <img src="{% static 'core/logo.png' %}?v=2" class="logo-panel" alt="Logo"> <!-- Agrego el logo -->
+            <div class="panel-titulo"> <!-- declaro la clase  -->
+                <h3>Nuevo Check-in</h3> <!--titulo-->
+            </div>
+        </div>
+
+
+
+                                  <!-- Formulario -->
+        <form id="form-checkin">
+            <div class="campo"> <!-- me permite poder modificar dentro de ccs su estilo y forma -->
+                <label for="Nombre">Nombre completo</label>    <!-- escribir texto  -->
+                <input type="text" id="Nombre" placeholder="Ej. Carlos Pérez" required>
+            </div>
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="Documento">Documento</label> <!-- sirve para numeros tambien -->
+                    <input type="text" id="Documento" placeholder="Cédula o pasaporte" required>
+                </div>
+                <div class="campo">
+                    <label for="Fecha-nacimineto">Fecha de nacimiento</label> 
+                    <input type="date" id="Fecha-nacimineto" required>
+                </div>
+            </div>
+
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="Habitacion">Habitación</label> <!-- para colocar o 201 o 201a pa calquiera sirva tambien -->
+                    <input type="text" id="Habitacion" placeholder="Ej. 201" required>
+                </div>
+                <div class="campo">
+                    <label for="telefono">Teléfono</label> <!--por si se usa en telfono abre el teclado numerico -->
+                    <input type="tel" id="telefono" placeholder="Ej. 300 123 4567" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="Correo">Correo electrónico</label> <!-- verifica que contenga un @ -->
+                <input type="email" id="Correo" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="entrada">Fecha y hora de entrada</label> <!-- Permite elejir dia y hora-->
+                    <input type="datetime-local" id="entrada" required>
+                </div>
+                <div class="campo">
+                    <label for="duracion">Duración (Días)</label> <!-- el fomrato de seleccion es en dias-->
+                    <input type="number" id="duracion" min="1" value="1" required>
+                </div>
+            </div>
+
+
+                        <!-- Botones inferiores registar y salir -->
+            <div class="panel-botones">
+                <button type="submit" class="Registrar">Registrar</button>
+                <button type="button" id="btn-salir" class="btn-salir">Salir</button>
+            </div>
+
+        </form>
+
+        
+ </formid>
+</div>
+
+
+</div>
+<!-- Final de la creacion del panel lateral-->
+
+
+<!-- BARRA INFERIOR -->
+
+<div class="footer">
+
+</div>
+
+
+<script>
+const boton = document.getElementById("btn-registrar");
+const panel = document.getElementById("panel-izquierdo");
+const fondo_opaco= document.getElementById("fondo_opaco");
+const botonSalir = document.getElementById("btn-salir");
+const botonregistrar = document.getElementById("Registrar");
+const listaHuespedes = document.getElementById("lista-huespedes");
+
+function AbrirPanel(){
+    panel.classList.add("abrir");
+    fondo_opaco.classList.add("activo");
+}
+
+function CerrarPanel(){
+    panel.classList.remove("abrir");
+    fondo_opaco.classList.remove("activo");
+}
+
+function renderizarHuespedes() {
+    listaHuespedes.innerHTML = "";
+
+    huespedes.forEach((h) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "card";
+        tarjeta.innerHTML = `
+            <h3>Hab. ${h.Habitacion} — ${h.Nombre}</h3>
+            <p><strong>Cc:</strong> ${h.Documento}</p>
+            <p><strong>Salida:</strong> ${h.fechaSalida.toLocaleString()}</p>
+        `;
+        listaHuespedes.appendChild(tarjeta);
+    });
+}
+
+boton.addEventListener("click", AbrirPanel);
+botonSalir.addEventListener("click", CerrarPanel);
+fondo_opaco.addEventListener("click", CerrarPanel);
+
+const formCheckin = document.getElementById("form-checkin");
+let huespedes = []; /* Crea un arreglo vacio para los datos del formulario*/
+
+formCheckin.addEventListener("submit", function (event) {  /* Envia el registro  */ 
+    event.preventDefault();
+
+    const ids = ["Nombre", "Documento", "Fecha-nacimineto", "Habitacion", "telefono", "Correo", "entrada", "duracion"]; /*lista de los id*/
+    const datos = Object.fromEntries(ids.map(id => [id, document.getElementById(id).value.trim()])); /*Lectura de los campos*/
+      /* Object.fromEntries  toma los pares y los convierte en un objeto normal */
+
+    const fechaSalida = new Date(datos.entrada); /* convierte el texto del campo en un "date" */ 
+    fechaSalida.setDate(fechaSalida.getDate() + Number(datos.duracion)); /* calcula el momento de salida */ 
+    fechaSalida.setHours(13, 0, 0, 0); // Máximo a la 1:00 PM del último día
+
+    huespedes.push({ ...datos, fechaSalida, salidaMs: fechaSalida.getTime() }); /* arregla el objeto al arreglo huesped)*/
+    huespedes.sort((a, b) => a.salidaMs - b.salidaMs); /* para odenar de fomra decendiente */
+    
+    renderizarHuespedes();
+
+    console.log(huespedes);
+    formCheckin.reset();
+    CerrarPanel();  
+});
+
+</script>
+
+
+</body>
+
+</html>
