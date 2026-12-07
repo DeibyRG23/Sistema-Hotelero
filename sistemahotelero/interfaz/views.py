@@ -1,3 +1,36 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login
 
-# Create your views here.
+def home(request):
+    return render(request, 'core/login.html')
+
+
+def login_view(request):
+
+    if request.method == "POST":
+        username = request.POST['username']
+        password = request.POST['password']
+
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('panel')
+        else:
+            return render(request, 'core/login.html', {'error': 'Usuario o contraseña incorrectos'})
+
+    return render(request, 'core/login.html')
+
+
+def panel(request):
+    return render(request, 'core/panel.html')
+
+def cerrar_sesion(request):
+    request.session.flush()
+    return redirect("login")
+
+def check_in(request):
+    return render(request, 'core/check_in.html')
+
+def Historial(request):
+    return render(request, 'core/Historial.html')
