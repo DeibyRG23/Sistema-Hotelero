@@ -11,98 +11,128 @@
 
 /* CONFIGURACIÓN GENERAL */
 
-body{
-margin:0;
-font-family:Arial;
-background:#ffffff;
+.diseño-app {
+    display: flex;
+    min-height: 100vh;
+    padding-bottom: 42px;
 }
 
-/* BARRA SUPERIOR (LOGO CENTRADO) */
+/* BARRA Lateral (LOGO CENTRADO) */
 
-.topbar{
+.barra-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: #07061C;
 
-width:100%;
-height:90px;
-
-background: #07061C;
-border: 3px solid #07061C;
-
-/* Ajuste de la ubicacion del logo */ 
-display:flex;
-right: 25px;
-align-items:center;
-
-box-shadow:0 2px 10px rgba(0, 0, 0, 0.2);
-
+    padding: 16px;
+    padding-bottom: 52px; /* Espacio para que el último ítem no quede tapado por el footer */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    transition: transform 0.3s ease, opacity 0.25s ease; /* tiempo de desplazamiento  */
+    z-index: 16; /* Por encima del footer (z-index: 15) para cubrir todo el vertical */
+}
+.barra-lateral.oculta{
+    opacity: 0; pointer-events: none; z-index: 1; /* ocultar la barra */ 
 }
 
-.logo{
-height:130px; /* Tamaño */
- z-index: 1;  /* El comando Z-Index para cambiar el plano */
-} 
-
-
-/* SEGUNDA BARRA (MENÚ) */
-
-.navbar {
-    height:15px;
-    background: #07061C;       /* Color de fondo de la barra */
-    display: flex;            /* Activa Flexbox para organizar elementos */
-    align-items: center; 
-    justify-content: right;     /* Alinea los elementos al lado izquierdo */
-    border: 2px solid #E018C9;  /* borde  */ 
-    padding: 15px;
-    z-index: 2;
-    position: relative;   /* lo uso para que la funcion z-index funcione correctamete con las capas */ 
-    
+.contenido-principal {
+    margin-left: 240px;
+    flex: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
 }
 
-/* CONTENEDOR DE LOS MENÚS */
-
-.menu {
-    display: flex;             /* Organiza los menús horizontalmente */
-    gap: 0px;                 /* Espacio entre cada elemento: 120 píxeles */
+.caja-logo {
+    width: 94%;
+    height: 68px;
+    background: #111033;
+    border: 1.5px solid #27c4df;
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* CONTENEDOR DESPLEGABLE */
-
-.dropdown {
-    position: relative;        /* Permite posicionar el menú desplegable respecto a este elemento */
+.logo-lateral {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
-/* BOTONES DEL MENÚ */
-
-.dropdown button {
-    background: #27c4df;       /* Color de fondo del botón */
-    color: white;              /* Color del texto */
-    border: 0.1px solid #07061C;   /* Grosor, estilo y color del borde */
-    padding: 8px 40px;        /* Espacio interno: 15 arriba/abajo y 20 izquierda/derecha */
-    font-size: 15px;         /* Tamaño del texto */
+.contenido-principal {
+    flex: 1;
+    padding: 24px 32px;
 }
 
-/* CONTENIDO DEL DESPLEGABLE */
-
-.dropdown-content {
-    display: none;             /* Oculta inicialmente las opciones */
-    position: absolute;        /* Permite colocar las opciones sobre otros elementos */
-    background: white;         /* Fondo blanco */
-    min-width: 150px;          /* Ancho mínimo de 150 píxeles */
+.titulo-menu {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #cfd3ec;
+    margin: 0 0 8px 6px;
 }
 
-/* ENLACES DEL DESPLEGABLE */
-
-.dropdown-content a {
-    display: block;            /* Cada enlace ocupa una línea completa */
-    padding: 10px;             /* Espacio interno de cada enlace */
-    text-decoration: none;     /* Elimina el subrayado */
-    color: black;              /* Texto negro */
+.menu-vertical {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-/* EFECTO AL PASAR EL RATÓN */
-
-.dropdown:hover .dropdown-content {
-    display: block;            /* Muestra el menú al pasar el cursor*/
+.menu-vertical a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #e6e8f5;
+    font-size: 14px;
+    font-weight: 600;
+    background: #111033;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
 }
+
+.menu-vertical a:hover,
+.menu-vertical a.activo {
+    background: rgba(39, 196, 223, 0.14);
+    border-color: #f1f1f1;
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.contenido-principal {
+    flex: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.icono-mas {
+    font-size: 20px;
+    line-height: 1;
+    color: #E018C9;
+    font-weight: 800;
+}
+
 
 
 /* PANEL CENTRAL */
@@ -125,22 +155,7 @@ text-align:center;
 }
 
 
-/* BARRA INFERIOR */
 
-.footer{
-
-position:fixed;
-bottom:0;
-width:100%;
-height:10px;
-background:#07061C;
-display:flex;
-align-items:center;
-padding:10px 0px;
-border: 2px solid #E018C9;  /* borde  */ 
-    padding: 15px;
-
-}
 /* lado izquierdo*/
 .user{
 display:flex;
@@ -174,7 +189,7 @@ font-size: 20px;
     box-sizing: border-box;
     transform: translateX(-100%); /* Lo saca hacia la izquierda su propio ancho */
     transition: transform 0.3s ease; /* Suaviza el movimiento */
-    z-index: 10;
+    z-index: 20;
 }
 
 .abrir {
@@ -189,7 +204,7 @@ font-size: 20px;
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     display: none;
-    z-index: 9;
+    z-index: 19;
 }
 
 .fondo_opaco.activo
@@ -282,10 +297,13 @@ font-size: 20px;
 
 /* Inicio boton Registro */ 
                         
+/* Inicio boton Registro */ 
+                        
 .panel-botones {         /* configuracion de ubicacion de los botones*/
     margin-top: auto;
     padding-top: 20px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
 }
@@ -293,19 +311,28 @@ font-size: 20px;
 .Registrar {
     flex: 1;
     padding: 11px 16px;
-    background: #27c4df;
+    background: linear-gradient(135deg, #27c4df 0%, #1ba4bd 100%);
     color: #07061C;
     font-size: 14px;
     font-weight: bold;
-    border: none;
+    letter-spacing: 0.3px;
+    border: 1.5px solid #27c4df;
     border-radius: 7px;
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 4px 14px rgba(39, 196, 223, 0.25);
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .Registrar:hover {
     background: #48d5ed;
+    border-color: #E018C9;
     transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(224, 24, 201, 0.32);
+}
+
+.Registrar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(39, 196, 223, 0.2);
 }
 /* Fin boton registro */ 
 
@@ -384,59 +411,43 @@ font-size: 20px;
 
 </head>
 
-
 <body>
 
-<!-- BARRA SUPERIOR -->
+    <div class="diseño-app">
 
-<div class="topbar">
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="barra-lateral">
+        <div class="caja-logo">
+            <img src="{% static 'core/logo.png' %}?v=2" class="logo-lateral" alt="Logo Hotel">
+        </div>
 
+        <div>
+            <p class="titulo-menu">Menú</p>
+            <ul class="menu-vertical">
+                <li><a href="#" class="activo">1. Check-in</a></li>
+                <li><a href="#">2. Check-out</a></li>
+                <li><a href="#">3. Inventario</a></li>
+                <li><a href="#">4. Registro de facturas</a></li>
+                <li><a href="#">5. Mantenimientos</a></li>
+                <li><a href="#">6. Administrativo</a></li>
+            </ul>
+        </div>
+    </aside>
 
-<img src="{% static 'core/logo.png' %}?v=2" class="logo">   <!-- Mostar el logo  -->
-
-</div>
-
-
-<!-- BARRA DE MENÚ -->
-
-<div class="navbar">
-
-<div class="menu">
-
-{% for i in "1234" %} <!-- Cantidad de menus  -->
-
-<div class="dropdown">
-
-<button>Menu {{i}}</button>
-
-<!-- Opciones dentro de cada menu -->
-<div class="dropdown-content">
-<a href="#">Opción 1</a>
-<a href="#">Opción 2</a>
-<a href="#">Opción 3</a>
-
-</div>
-
-</div>
-
-
-{% endfor %}
-
-</div>
-
-</div>
 
 
 <!-- Inicio de la creacion del panel lateral-->
- <div class="contenedor">
-
+<div class="contenedor contenido-principal">
         <div class="encabezado-seccion">
-           <h2 id="Titulo">Check-in &amp; Check-Out</h2> <!-- boton de agregar -->
-              <button id="btn-registrar" type="button">
-                 <span class="icono-mas">+</span>
-                 <span>Nuevo Check-in</span>
-              </button>
+            <h2 id="Titulo">Check-in &amp; Check-Out</h2>
+            <button id="btn-registrar" type="button">
+                <span class="icono-mas">+</span>
+                <span>Nuevo Check-in</span>
+            </button>
         </div>
+
+        <div id="lista-huespedes" class="dashboard"></div>
+    </div>
 
 
      <div id="lista-huespedes" class="dashboard"></div> 
@@ -530,15 +541,18 @@ const fondo_opaco= document.getElementById("fondo_opaco");
 const botonSalir = document.getElementById("btn-salir");
 const botonregistrar = document.getElementById("Registrar");
 const listaHuespedes = document.getElementById("lista-huespedes");
+const barraLateral = document.querySelector(".barra-lateral");
 
 function AbrirPanel(){
     panel.classList.add("abrir");
     fondo_opaco.classList.add("activo");
+    barraLateral.classList.add("oculta");
 }
 
 function CerrarPanel(){
     panel.classList.remove("abrir");
     fondo_opaco.classList.remove("activo");
+    barraLateral.classList.remove("oculta");
 }
 
 function renderizarHuespedes() {

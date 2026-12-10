@@ -30,7 +30,7 @@ def cerrar_sesion(request):
     return redirect("login")
 
 def check_in(request):
-    return render(request, 'core/check_in.html')
+    return render(request, 'check-in/check_in.html')
 
 def Historial(request):
     return render(request, 'core/Historial.html')
