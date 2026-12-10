@@ -1,0 +1,121 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Login Hotel</title>
+
+<style>
+
+/* El estilo que se le da a la pagina al inicio*/
+body{
+    margin:0;
+    height:100vh; /*altura */
+    display:flex; /* centrado */
+    justify-content:center;
+    align-items:center;
+
+    background: linear-gradient(135deg, white, white);
+    font-family: Arial, sans-serif;
+}
+
+/* Caja del login */
+.login-box{
+    background:#07061C;
+    padding:40px;
+    width:320px;
+ 
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(39, 196, 223);
+
+    text-align:center;
+}
+
+/* Logo */
+.logo{
+    width:300px;
+    margin-bottom:40px;
+}
+
+/* Labels */
+label{
+    color:#ffffff;
+    font-weight:bold;
+    
+    display:block;
+    margin-top:10px;
+}
+
+/* Inputs */
+input{
+    width:92%;
+    padding:10px;
+    margin-top:5px;
+
+     border: 1.5px solid #27c4df;
+    border-radius: 7px;
+
+    font-size:14px;
+}
+
+/* Botón */
+button{
+    width:100%;
+    margin-top:20px;
+    padding:10px;
+
+     border: 1.5px solid #27c4df;
+    border-radius: 7px;
+
+    background:#07061C;
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+button:hover{
+    background:#07061C;
+}
+
+/* Error */
+.error{
+    color: red;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<img src="{% static 'core/logo.png' %}?v=2" class="logo">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Usuario</label>
+<input type="text" name="username">
+
+<label>Contraseña</label>
+<input type="password" name="password">
+
+<button type="submit">Ingresar</button>
+
+</form>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

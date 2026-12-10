@@ -98,14 +98,14 @@ DATABASES = {
 
 #Configuración para Pacheco
 #Descomentar esta lineas de codigo si lo necesita
-''' Quitar estos 3 apostrofes
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',  # Database engine
         'NAME': BASE_DIR / 'db.sqlite3',        # Database file path
     }
 }
-'''
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
