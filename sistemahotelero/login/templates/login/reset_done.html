@@ -1,0 +1,26 @@
+{% extends 'login/base.html' %}
+{% load static %}
+
+{% block title%}<title>Recuperar contraseña</title>{% endblock %}
+
+{% block content%}
+
+<h1 ><span class="material-symbols-outlined" style="color:white;font-size: 2rem;">
+mark_email_read
+</span></h1>
+<h1 class="texto">¡Revisa tu Correo!  </h1>
+<div class="texto">
+    <p>Te hemos enviado un correo con un enlace para restablecer tu contraseña.
+
+Revisa tu bandeja de entrada y sigue las instrucciones para crear una nueva contraseña. 
+Si no encuentras el mensaje, recuerda revisar también la carpeta de spam o correo no deseado. </p>
+</div>
+
+<div class="olvido_password">
+<p><a href="{% url 'login' %}">Volver</a></p>
+</div>
+
+
+
+
+{% endblock %}
