@@ -84,7 +84,7 @@ WSGI_APPLICATION = 'sistemahotelero.wsgi.application'
 
 #Configuración para Deiby
 #Descomentar estas lineas de código si lo necesita
-''' Quitar estos 3 apostrofes
+
 DATABASES = {
     'default': {
         "ENGINE": "django.db.backends.postgresql",
@@ -95,18 +95,18 @@ DATABASES = {
         "PORT": "5432",
     }
 }
-'''
+
 
 #Configuración para Pacheco
 #Descomentar esta lineas de codigo si lo necesita
-
+'''
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',  # Database engine
         'NAME': BASE_DIR / 'db.sqlite3',        # Database file path
     }
 }
-
+'''
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -150,6 +150,22 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        "OPTIONS": {
+            "host": 'smtp.gmail.com',
+            "use_tls": True,
+            "username": 'kineticcode11@gmail.com',
+            "password":  'zrnf jser yppm qfys',
+        }
     },
 }
+
+#Configuración de envios de correo por email SMTP
+""" Configuración antigua
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'kineticcode11@gmail.com'
+EMAIL_HOST_PASSWORD = 'zrnf jser yppm qfys'
+"""

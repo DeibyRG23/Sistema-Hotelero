@@ -1,0 +1,125 @@
+/* El estilo que se le da a la pagina al inicio*/
+body{
+    margin:0;
+    height:100vh; /*altura */
+    display:flex; /* centrado */
+    justify-content:center;
+    align-items:center;
+
+    background: linear-gradient(135deg, white, white);
+    font-family: "Rubik", sans-serif;
+}
+
+/* Caja del login */
+.login-box{
+    background:#07061C;
+    padding:40px;
+    width:40%;
+ 
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(39, 196, 223);
+
+    text-align:center;
+}
+
+/* Logo */
+.logo{
+    width:300px;
+    margin-bottom:10px;
+}
+
+form .campo_texto{
+    position: relative;
+    border-bottom: 2px solid #adadad;
+    margin: 30px 0;
+}
+
+.campo_texto input{
+  width: 100%;
+  padding: 0 5px;
+  height: 40px;
+  font-size: 16px;
+  border: none;
+  background: none;
+  outline: none;
+  color:white;
+}
+.campo_texto label{
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  color: white;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+  transition: .5s;
+}
+.campo_texto span::before{
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #27c4df;
+  transition: .5s;
+}
+.campo_texto input:focus ~ label,
+.campo_texto input:valid ~ label{
+  top: -5px;
+  color: #27c4df;
+}
+.campo_texto input:focus ~ span::before,
+.campo_texto input:valid ~ span::before{
+  width: 100%;
+}
+
+/* Botón */
+button{
+    width:100%;
+    margin-top:20px;
+    padding:10px;
+
+    border: 1.5px solid #27c4df;
+    border-radius: 20px;
+
+    background:#27c4df;
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+button:hover{
+    background:#07061C;
+}
+
+/* Error */
+.error{
+    color: red;
+    margin-top:10px;
+}
+
+.olvido_password{
+    margin: 30px 0;
+  text-align: center;
+  font-size: 16px;
+  color: white;
+}
+
+.olvido_password a{
+    color:#27c4df;
+    text-decoration:none;
+}
+
+.olvido_password a:hover{
+    text-decoration:underline;
+}
+
+
+
+.texto{
+    color:white;
+}

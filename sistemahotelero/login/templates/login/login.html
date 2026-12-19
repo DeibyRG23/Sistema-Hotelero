@@ -1,11 +1,10 @@
-{% load static %}
+{% extends 'login/base.html' %}
 
-<!DOCTYPE html>
-<html>
+{% block title%}<title>Login Hotel</title>{% endblock %}
 
-<head>
-<title>Login Hotel</title>
+{% block content%}
 
+<<<<<<< HEAD
 <style>
 
 /* El estilo que se le da a la pagina al inicio*/
@@ -96,26 +95,33 @@ button:hover{
 <div class="login-box">
 
 <img src="{% static 'core/logo.png' %}?v=2" class="logo">
+=======
+{% if messages %}
+<p class="error">{{ messages }}</p>
+{% endif %}
+>>>>>>> edab90e4eaadafe65653e24bcbbb38bbf4a43e8e
 
 <form method="POST">
 
 {% csrf_token %}
 
+<div class="campo_texto">
+<input type="text" required name="username" >
+<span></span>
 <label>Usuario</label>
-<input type="text" name="username">
+</div>
 
+<div class="campo_texto">
+<input type="password"  required name="password" >
+<span></span>
 <label>Contraseña</label>
-<input type="password" name="password">
-
+</div>
 <button type="submit">Ingresar</button>
 
 </form>
-
-{% if error %}
-<p class="error">{{ error }}</p>
-{% endif %}
-
+<div class="olvido_password">
+<p>¿Olvidaste tu contraseña? <a href="{% url 'password_reset' %}"> Recuperar contraseña</a></p>
 </div>
 
-</body>
-</html>
+{% endblock %}
+

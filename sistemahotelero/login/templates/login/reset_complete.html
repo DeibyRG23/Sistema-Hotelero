@@ -1,0 +1,22 @@
+{% extends 'login/base.html' %}
+
+{% block title%}<title>Contraseña Restablecida</title>{% endblock %}
+
+{% block content%}
+
+<h1 ><span class="material-symbols-outlined" style="color: white; font-size: 3rem;">
+mark_email_read
+</span> </h1>
+<h1 class="texto">¡Contraseña Restablecida! </h1>
+<div class="texto">
+    <p>Ahora puedes iniciar sesión con tu nueva contraseña </p>
+</div>
+
+<div class="olvido_password">
+<p><a href="{% url 'login' %}">Iniciar Sesión</a></p>
+</div>
+
+
+
+
+{% endblock %}

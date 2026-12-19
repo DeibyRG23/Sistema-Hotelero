@@ -1,0 +1,11 @@
+Hola,
+
+Has solicitado restablecer tu contraseña. Da clic en el siguiente enlace:
+{% block reset_link %}
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+{% endblock %}
+Si tú no solicitaste esto, ignora este mensaje.
+
+Tu nombre de usuario es: {{user.get_username}}
+
+Gracias.
