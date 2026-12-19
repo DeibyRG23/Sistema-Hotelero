@@ -1,0 +1,86 @@
+{% load static %}
+ 
+ <div class="diseno-app">
+        <aside class="barra-lateral">
+
+            <div class="caja-logo">
+                <img src="{% static 'core/logo.png' %}?v=2" class="logo-lateral" alt="Logo Hotel">
+            </div>
+
+            <div>
+
+                <p class="titulo-menu">Menú</p>
+                <ul class="menu-vertical">  
+        
+                    <li><a href="{% url 'panelinicial' %}" class="{% if request.resolver_match.url_name == 'panelinicial' %}activo{% endif %}">1. Panel Inicial</a></li>
+                         
+                    <li class="item-con-submenu">  <!-- Ítem padre que agrupa el botón principal y su submenú dentro del mismo flujo -->      
+                      <a href="{% url 'check_in' %}" class="{% if request.resolver_match.url_name == 'check_in' %}activo{% endif %}">2. Check-in</a> <!--al dar click me redirige al chek-in-->
+                         <ul class="submenu">
+                            <li><a href="{% url 'historial' %}" class="{% if request.resolver_match.url_name == 'historial' %}activo{% endif %}"> Historial</a></li>
+                            <li><a href="#"> Calendrio </a></li>
+
+                          </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                        <a href="#">3. Check-out</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Disponibilidad </a></li>
+                            <li><a href="#"> Historial de Cliente </a></li>
+                        </ul>
+                    </li>
+
+                    
+                    <li class="item-con-submenu">
+                        <a href="#">4. Inventario</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Insumos </a></li>
+                            <li><a href="#"> Estadisticas </a></li>
+                            <li><a href="#"> Alertas </a></li>
+                        </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                         <a href="#">5. Registro de facturas</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Facturas </a></li>
+                            <li><a href="#"> Cronograma de Facturas </a></li>
+                            <li><a href="#"> Gastos fijos </a></li>
+                        </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                        <a href="#">6. Mantenimientos</a>
+                        <ul class="submenu">
+                        </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                        <a href="#">7. Administrativo</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Crea Usuario </a></li>
+                            <li><a href="#"> Gestion de Presios </a></li>
+                            <li><a href="#"> Gestion de Disponibilidad </a></li>
+                            <li><a href="#"> Ingreso & Egresos </a></li>
+                            <li><a href="#"> Monitoreo </a></li>
+                        </ul>
+                    </li>
+                   
+                    
+                    
+                
+                </ul>
+
+                <div class="cerrar">
+                    <li><a href="{% url 'cerrar_sesion' %}" class="{% if request.resolver_match.url_name == 'login' %}activo{% endif %}">Cerrar secion</a>
+                    </li>
+                
+                </div>
+            </div>
+        </aside>
+
+        <main class="contenido-principal">
+            {% block content %}{% endblock %}
+        </main>
+    </div>

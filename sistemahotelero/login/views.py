@@ -12,25 +12,26 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            return redirect('check_in')
+            return redirect('panelinicial_ruta')
         else:
             return render(request, 'login/login.html', {'error': 'Usuario o contraseña incorrectos'})
 
     return render(request, 'login/login.html')
 
 
-def panel(request):
-    return render(request, 'core/panel.html')
+
 
 def cerrar_sesion(request):
     request.session.flush()
     return redirect("login")
 
+def panel(request):
+    return render(request, 'panelinical/panelinical.html')
+
 def check_in(request):
     return render(request, 'check-in/check_in.html')
 
-def Historial(request):
-    return render(request, 'core/Historial.html')
+
 
 def home(request):
     return render(request, 'login/login.html')

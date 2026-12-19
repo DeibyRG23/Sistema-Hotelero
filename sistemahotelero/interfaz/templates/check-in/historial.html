@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba</title>
+    <link rel="stylesheet" href="{% static 'panelinicial/CSS.css' %}">
+
+
+    <style>
+
+.titulo{
+  display: flex;
+  justify-content: center;
+  font-size: 30px;           /* Tamaño */
+  font-family: "Bodoni MT Black", "Abril Fatface", serif; /* Tipo de letra */
+  text-shadow: 3px 3px 6px rgba(39, 196, 223, 0.5); 
+ }
+
+
+  .contenido-principal {
+    margin-left: 300px;
+    flex: flex;
+    padding: 24px 32px;
+    display: flex;
+     flex-direction: column;
+     box-sizing: border-box;
+  }
+
+  /* estilo de la tabla */
+  /* Contenedor principal */
+.historial-contenedor {
+  background-color: #07061C;
+  border: 1px solid #27c4df;
+  border-radius: 12px;
+  padding: 20px;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 4px 15px rgba(224, 24, 201, 0.15);
+}
+
+.historial-titulo {
+  margin: 0 0 16px 0;
+  font-size: 22px;
+  color: #ffffff;
+  border-left: 4px solid #27c4df;
+  padding-left: 12px;
+}
+
+/* Permite scroll horizontal si la pantalla es angosta */
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.tabla-historial {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Misma alineación y espacio para títulos y datos */
+.tabla-historial th,
+.tabla-historial td {
+  text-align: center;
+  padding: 14px 16px;
+  white-space: nowrap; /* Evita que las fechas o nombres se partan en dos líneas */
+}
+
+/* Estilo de los encabezados */
+.tabla-historial thead th {
+  background-color: rgba(34, 24, 224, 0.15);
+  color: black;
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom: 2px solid #27c4df;
+}
+
+/* Estilo de las filas de datos */
+.tabla-historial tbody td {
+  color: black;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Efecto al pasar el cursor por encima de una fila */
+.tabla-historial tbody tr:hover {
+  background-color: rgba(28, 80, 192, 0.08);
+  transition: background-color 0.2s ease;
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Aquí llamas a tu HTML fijo; si lo editas, cambia en todos lados -->
+    {% include 'panelinicial/pinicial.html' %}
+
+    <!-- Aquí va el contenido único de prueba.html -->
+     <div class="contenedor contenido-principal">
+        <div class="encabezado-seccion">
+            <h1 class="titulo">Historial</h1>
+           
+        </div>
+
+        <!--Creacion de tabla de contenido para el historial-->
+        <div class="tabla-scroll">
+     <table class="tabla-historial">
+        <thead> <!--agrupa la parte superior (los encabezados de las columnas).-->
+            <tr>
+                <th>Nombre & Apelido</th>
+                <th>Documento</th>
+                <th>Telefono</th>
+                <th>Fecha de nacimiento</th>
+                <th>Correo electrónico</th>
+                <th>Check-in</th>
+                <th>Habitacion Asignada</th>
+                <th>Tiempo de estadia</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            </tbody>
+        </thead>
+     </table>
+
+
+      </div>
+     </div>
+
+     
+
+    <script>
+
+      // RECIBIR LOS DATOS DE REGISTRO Y PONERLOS EN EL HISTORILA 
+(function () {
+    const CLAVE_HISTORIAL = "historial_checkin"; // misma clave que use en el check_in para leer los mismos datos 
+    const cuerpoTabla = document.querySelector(".tabla-historial tbody");
+
+    function renderizarHistorial() {
+        if (!cuerpoTabla) return;
+
+        const registros = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL) || "[]"); // toma y pasa el registro al localStorage
+        if (!registros.length) return; // si no hay nada queda como este 
+
+        cuerpoTabla.innerHTML = ""; //limpia esto es para evitar duplicados 
+
+        registros.forEach((item) => { // Recorre los registros 
+            const fila = document.createElement("tr");
+            const horaEntrada = item.entrada ? item.entrada.replace("T", " ") : ""; // arreglo para leer bien las horaas en el historial
+
+            // rellena los espacios del td en el orden que le puse a las columnas
+            fila.innerHTML = `
+                <td>${item.Nombre || ""}</td>
+                <td>${item.Documento || ""}</td>
+                <td>${item.telefono || ""}</td>
+                <td>${item["Fecha-nacimineto"] || ""}</td>
+                <td>${item.Correo || ""}</td>
+                <td>${horaEntrada}</td>
+                <td>${item.Habitacion || ""}</td>
+                <td>${item.duracion || ""}</td>
+            `;
+            // Inserta la fila completa dentro del <tbody>
+            cuerpoTabla.appendChild(fila);
+        });
+    }
+    // Espera a que todo el HTML esté cargado antes de buscar .tabla-historial tbody y llenarlo
+    document.addEventListener("DOMContentLoaded", renderizarHistorial);
+})();
+</script>
+
+
+</body>
+</html>

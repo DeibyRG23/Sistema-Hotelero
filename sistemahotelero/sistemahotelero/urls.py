@@ -21,8 +21,11 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("panelinicial/",include("panelinicial.urls")), 
     path("",include("interfaz.urls")),
     path("",include("login.urls")),
+    
+    
 ]
 
 
