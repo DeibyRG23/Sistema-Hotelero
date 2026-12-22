@@ -1,0 +1,40 @@
+{% extends 'login/base.html' %}
+
+{% block title %} <title>Cambiar Contraseña </title>{% endblock %}
+
+{% block content %}
+{% if validlink %}
+
+{% for message in messages %}
+<p class="error">{{ message }}</p>
+{% endfor %}
+
+
+<h1><span class="material-symbols-outlined" style="color:white; font-size: 3rem;">
+sync_lock
+</span></h1>
+<h1 class="texto">Nueva Contraseña</h1>
+<div class="texto">Ingresa la nueva contraseña</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="campo_texto">
+<input type="password" required name="new_password1" >
+<span></span>
+<label>Nueva Contraseña</label>
+</div>
+
+<div class="campo_texto">
+<input type="password"  required name="new_password2" >
+<span></span>
+<label>Confirmar Contraseña</label>
+</div>
+<button type="submit">Cambiar Contraseña</button>
+
+</form>
+{% else %}
+<h2 >Enlace inválido: este enlace ya ha sido utilizado </h2>
+{% endif %}
+{% endblock %}

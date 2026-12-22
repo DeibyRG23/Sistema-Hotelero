@@ -20,7 +20,7 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            return redirect('check_in')
+            return redirect('panelinicial_ruta')
         else:
             messages.error(request, "Usuario o contraseña incorrectos")
             return redirect("login")
@@ -32,6 +32,9 @@ def cerrar_sesion(request):
     logout(request)
     return redirect("login")
 
+<<<<<<< HEAD
+
+=======
 #Verifica si el correo se encuentra registrado en el sistema
 
 class CustomPasswordResetForm(PasswordResetForm):
@@ -57,13 +60,16 @@ class CustomPasswordResetView(PasswordResetView):
     
 def panel(request):
     return render(request, 'core/panel.html')
+>>>>>>> edab90e4eaadafe65653e24bcbbb38bbf4a43e8e
 
+
+def panel(request):
+    return render(request, 'panelinical/panelinical.html')
 
 def check_in(request):
     return render(request, 'check-in/check_in.html')
 
-def Historial(request):
-    return render(request, 'core/Historial.html')
+
 
 def home(request):
     return render(request, 'login/login.html')

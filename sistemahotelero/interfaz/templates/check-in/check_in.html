@@ -407,6 +407,88 @@ font-size: 20px;
     font-weight: 800;
 }
 /* fin titulo y boton nuevo check in*/ 
+
+/* Contenedor vertical para el botón principal y su submenú desplegable */
+.item-con-submenu {
+    display: flex;
+    flex-direction: column; /* Apila el botón principal arriba y el submenú debajo */
+}
+
+/* Lista oculta por defecto; al crecer en alto empuja los ítems siguientes hacia abajo */
+.submenu {
+    list-style: none; /* Quita las viñetas de la lista */
+    margin: 0;
+    padding-left: 14px; /* Sangría para diferenciar visualmente los subbotones */
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Separación vertical entre subbotones */
+    overflow: hidden; /* Recorta el contenido mientras max-height es 0 para que no se vea */
+    max-height: 0; /* Altura cerrada: no ocupa espacio visible ni empuja nada aún */
+    opacity: 0; /* Totalmente transparente cuando está cerrado */
+    margin-top: 0; /* Sin separación superior cuando está cerrado */
+    /* Anima suavemente la apertura y cierre de altura, opacidad y margen */
+    transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.28s ease;
+}
+
+/* Mantiene el submenú abierto al pasar el ratón por el bloque o enfocar con teclado */
+.item-con-submenu:hover .submenu,
+.item-con-submenu:focus-within .submenu {
+    max-height: 240px; /* Altura máxima suficiente para mostrar los subbotones y empujar los de abajo */
+    opacity: 1; /* Hace visibles los subbotones */
+    margin-top: 6px; /* Crea un pequeño aire entre el botón padre y el primer subbotón */
+}
+
+/* Estilo base de cada enlace dentro del submenú */
+.submenu a {
+    padding: 8px 12px; /* Tamaño interno del subbotón */
+    font-size: 13px; /* Letra un poco más pequeña que el menú principal */
+    font-weight: 500;
+    background: #0b0a24; /* Fondo oscuro sutilmente distinto al del botón padre */
+    border-left: 2px solid #27c4df; /* Barra lateral cian indicadora de nivel hijo */
+    border-radius: 6px;
+    color: #cfd3ec;
+}
+
+/* Efecto al pasar el ratón directamente sobre un subbotón seleccionable */
+.submenu a:hover {
+    background: rgba(224, 24, 201, 0.14); /* Resaltado magenta suave */
+    border-left-color: #E018C9; /* Cambia el borde izquierdo a magenta */
+    color: #ffffff; /* Texto en blanco puro para mayor contraste */
+}
+
+.cerrar{
+   position: fixed;
+    bottom: 20px;
+    left: 0px;
+    z-index: 25; /* Por encima de barras laterales y paneles */
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cerrar a{
+     display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #e6e8f5;
+    font-size: 14px;
+    font-weight: 600;
+    background: #cb0d0d;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.cerrar a:hover,
+.cerrar a.activo {
+    background: rgba(169, 45, 20, 0.14);
+    border-color: red;
+    color: red;
+    transform: translateX(3px)
+}
+
 </style>
 
 </head>
@@ -417,22 +499,83 @@ font-size: 20px;
 
     <!-- BARRA LATERAL IZQUIERDA -->
     <aside class="barra-lateral">
-        <div class="caja-logo">
-            <img src="{% static 'core/logo.png' %}?v=2" class="logo-lateral" alt="Logo Hotel">
-        </div>
 
-        <div>
-            <p class="titulo-menu">Menú</p>
-            <ul class="menu-vertical">
-                <li><a href="#" class="activo">1. Check-in</a></li>
-                <li><a href="#">2. Check-out</a></li>
-                <li><a href="#">3. Inventario</a></li>
-                <li><a href="#">4. Registro de facturas</a></li>
-                <li><a href="#">5. Mantenimientos</a></li>
-                <li><a href="#">6. Administrativo</a></li>
-            </ul>
-        </div>
-    </aside>
+            <div class="caja-logo">
+                <img src="{% static 'core/logo.png' %}?v=2" class="logo-lateral" alt="Logo Hotel">
+            </div>
+
+            <div>
+
+                <p class="titulo-menu">Menú</p>
+                <ul class="menu-vertical">  
+        
+                    <li><a href="{% url 'panelinicial' %}" class="{% if request.resolver_match.url_name == 'panelinicial_ruta' %}activo{% endif %}">1. Panel Inicial</a></li>
+                         
+                    <li class="item-con-submenu">  <!-- Ítem padre que agrupa el botón principal y su submenú dentro del mismo flujo -->      
+                      <a href="#" class="activo">2. Check-in</a> <!--al dar click me redirige al chek-in-->
+                         <ul class="submenu">
+                            <li><a href="{% url 'historial' %}" class="{% if request.resolver_match.url_name == 'historial' %}activo{% endif %}"> Historial</a></li>
+                            <li><a href="#"> Calendrio </a></li>
+
+                          </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                        <a href="#">3. Check-out</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Disponibilidad </a></li>
+                            <li><a href="#"> Historial de Cliente </a></li>
+                        </ul>
+                    </li>
+
+                    
+                    <li class="item-con-submenu">
+                        <a href="#">4. Inventario</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Insumos </a></li>
+                            <li><a href="#"> Estadisticas </a></li>
+                            <li><a href="#"> Alertas </a></li>
+                        </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                         <a href="#">5. Registro de facturas</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Facturas </a></li>
+                            <li><a href="#"> Cronograma de Facturas </a></li>
+                            <li><a href="#"> Gastos fijos </a></li>
+                        </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                        <a href="#">6. Mantenimientos</a>
+                        <ul class="submenu">
+                        </ul>
+                    </li>
+
+                    <li class="item-con-submenu">
+                        <a href="#">7. Administrativo</a>
+                        <ul class="submenu">
+                            <li><a href="#"> Crea Usuario </a></li>
+                            <li><a href="#"> Gestion de Presios </a></li>
+                            <li><a href="#"> Gestion de Disponibilidad </a></li>
+                            <li><a href="#"> Ingreso & Egresos </a></li>
+                            <li><a href="#"> Monitoreo </a></li>
+                        </ul>
+                    </li>
+                   
+                    
+                    
+                
+                </ul>
+
+                <div class="cerrar">
+                    <li><a href="{% url 'cerrar_sesion' %}" class="{% if request.resolver_match.url_name == 'login' %}activo{% endif %}">Cerrar secion</a>
+                    </li>
+                
+                </div>
+            </div>
+        </aside>
 
 
 
@@ -590,6 +733,11 @@ formCheckin.addEventListener("submit", function (event) {  /* Envia el registro 
 
     huespedes.push({ ...datos, fechaSalida, salidaMs: fechaSalida.getTime() }); /* arregla el objeto al arreglo huesped)*/
     huespedes.sort((a, b) => a.salidaMs - b.salidaMs); /* para odenar de fomra decendiente */
+     guardarEnHistorial({
+    ...datos,
+    fechaSalida: fechaSalida.toISOString(),
+    salidaMs: fechaSalida.getTime()
+});
     
     renderizarHuespedes();
 
@@ -597,6 +745,25 @@ formCheckin.addEventListener("submit", function (event) {  /* Envia el registro 
     formCheckin.reset();
     CerrarPanel();  
 });
+
+
+/* Funcion para usar el localStoage para guardar los datos y usarlos el historial */
+const CLAVE_HISTORIAL = "historial_checkin";
+
+// Recibe un objeto 'registro' ya armado y lo agrega al historial
+function guardarEnHistorial(registro) {
+
+    // Lee lo guardado bajo CLAVE_HISTORIAL; si aún no existe nada, usa un arreglo vacío "[]"
+    // JSON.parse convierte ese texto guardado en un arreglo real de JavaScript
+    const listaActual = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL) || "[]");
+
+    // unshift pone el registro nuevo al inicio para que este de mas reciente a menos reciente 
+    listaActual.unshift(registro);
+    //toma el .JSON  y lo arregla en texto para poder almacenarlo 
+    localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(listaActual));
+
+}
+
 
 </script>
 

@@ -19,8 +19,15 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+<<<<<<< HEAD
+    path("panelinicial/",include("panelinicial.urls")), 
+    path("",include("interfaz.urls")),
+=======
     path("interfaz/",include("interfaz.urls")),
+>>>>>>> edab90e4eaadafe65653e24bcbbb38bbf4a43e8e
     path("",include("login.urls")),
+    
+    
 ]
 
 

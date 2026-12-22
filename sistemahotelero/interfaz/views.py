@@ -22,8 +22,7 @@ def login_view(request):
     return render(request, 'core/login.html')
 
 
-def panel(request):
-    return render(request, 'core/panel.html')
+
 
 def cerrar_sesion(request):
     request.session.flush()
@@ -32,5 +31,5 @@ def cerrar_sesion(request):
 def check_in(request):
     return render(request, 'check-in/check_in.html')
 
-def Historial(request):
-    return render(request, 'core/Historial.html')
+def historial(request):
+    return render(request, 'check-in/historial.html')
